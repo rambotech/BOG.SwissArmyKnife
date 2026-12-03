@@ -1,5 +1,4 @@
 using BOG.SwissArmyKnife.Test.Support;
-using Newtonsoft.Json;
 using NUnit.Framework;
 using System;
 using System.Collections;
@@ -11,15 +10,6 @@ namespace BOG.SwissArmyKnife.Test
 {
 	public class IterationTestData : IEnumerable
 	{
-		private readonly Newtonsoft.Json.JsonSerializerSettings _JsonSetting =
-			new()
-            {
-				Formatting = Newtonsoft.Json.Formatting.Indented,
-				DateFormatHandling = DateFormatHandling.MicrosoftDateFormat,
-				DateParseHandling = DateParseHandling.None,
-				NullValueHandling = NullValueHandling.Include
-			};
-
 		public IterationTestData()
 		{
 		}
@@ -35,9 +25,8 @@ namespace BOG.SwissArmyKnife.Test
 			{
 				using StreamReader reader = new(stream);
 					iterationTestItemList = new List<IterationTestItem>(
-						JsonConvert.DeserializeObject<List<IterationTestItem>>(
-							reader.ReadToEnd(),
-							_JsonSetting));
+						ObjectJsonSerializer<List<IterationTestItem>>.CreateObjectFormat(
+							reader.ReadToEnd()));
 			}
 
 			foreach (var testItem in iterationTestItemList)
@@ -194,22 +183,14 @@ namespace BOG.SwissArmyKnife.Test
 		[Test, Description("IterationTests_Serialization(): validate serialize/deserialize")]
 		public void IterationTests_Serialization()
 		{
-			var settings = new JsonSerializerSettings()
-			{
-				MetadataPropertyHandling = MetadataPropertyHandling.Ignore,
-				DateParseHandling = DateParseHandling.DateTime,
-				Formatting = Newtonsoft.Json.Formatting.Indented,
-				NullValueHandling = NullValueHandling.Ignore
-			};
-
 			Iteration o = new();
 			o.AddNumberSequence("numbers1", 1, 1, 100);
 			o.AddListItems("list1", new List<string>(new string[] { "item1", "item2" }));
 			o.AddNumberRange("numbers2", 1.0m, .1m, 2.0m, Iteration.EndValueEval.Exclusive);
 
-			var s =JsonConvert.SerializeObject(o, settings);
+			var s = Serializer<Iteration>.ToJson(o);
 
-			var d = JsonConvert.DeserializeObject<Iteration>(s, settings);
+			var d = Serializer<Iteration>.FromJson(s);
 
 			Assert.That(o.TotalIterationCount == 2000L, $"Serialization: Expected 2,000 iterations, but got {o.TotalIterationCount}");  // 100 * 2 * 10
 			Assert.That(d.TotalIterationCount == 2000L, $"Desrialization: Expected 2,000 iterations, but got {d.TotalIterationCount}");  // 100 * 2 * 10

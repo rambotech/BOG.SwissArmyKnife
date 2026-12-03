@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using System.Text.Json;
+using System.Text.Json.Serialization;
 using System;
 using System.IO;
 using System.IO.Compression;
@@ -23,6 +24,20 @@ namespace BOG.SwissArmyKnife
     /// <typeparam name="T">Any serializable class</typeparam>
     public static class ObjectJsonSerializer<T> where T : class // Specify that T must be a class.
     {
+        private static readonly JsonSerializerOptions CompactOptions = new()
+        {
+            IncludeFields = true,
+            PropertyNameCaseInsensitive = true,
+            AllowTrailingCommas = true,
+            ReadCommentHandling = JsonCommentHandling.Skip,
+            NumberHandling = JsonNumberHandling.AllowReadingFromString
+        };
+
+        private static readonly JsonSerializerOptions IndentedOptions = new(CompactOptions)
+        {
+            WriteIndented = true
+        };
+
         private const int _16M = 16 * 1024 * 1024;
 
         private static string ByteToString(byte[] b)
@@ -43,7 +58,8 @@ namespace BOG.SwissArmyKnife
         /// <returns>a string containing the JSON</returns>
         public static string CreateDocumentFormat(T serializableObject, bool indented)
         {
-            return JsonConvert.SerializeObject(serializableObject, indented ? Newtonsoft.Json.Formatting.Indented : Newtonsoft.Json.Formatting.None);
+            return JsonSerializer.Serialize(serializableObject, serializableObject?.GetType() ?? typeof(T),
+                indented ? IndentedOptions : CompactOptions);
         }
 
         /// <summary>
@@ -63,7 +79,7 @@ namespace BOG.SwissArmyKnife
         /// <returns>An object with the deserialized content</returns>
         public static T CreateObjectFormat(string json)
         {
-            return JsonConvert.DeserializeObject<T>(json);
+            return JsonSerializer.Deserialize<T>(json, CompactOptions);
         }
 
         /// <summary>
@@ -336,29 +352,31 @@ namespace BOG.SwissArmyKnife
     }
 
     /// <summary>
-    /// Newtonsoft serializer wrappers
+    /// System.Text.Json serializer wrappers
     /// </summary>
     /// <typeparam name="T"></typeparam>
 
     public static class Serializer<T> where T : class
     {
-        public static T FromJson(string json) => JsonConvert.DeserializeObject<T>(json, Converter.Config);
+        public static T FromJson(string json) => JsonSerializer.Deserialize<T>(json, Converter.Config);
 
-        public static string ToJson(T obj) => JsonConvert.SerializeObject(obj, typeof(T), Converter.Config);
+        public static string ToJson(T obj) => JsonSerializer.Serialize(obj, obj?.GetType() ?? typeof(T), Converter.Config);
     }
 
     /// <summary>
-    /// Standard serialization settings for Newtonsoft JSON.
+    /// Standard serialization settings for System.Text.Json.
     /// </summary>
     public static class Converter
     {
-        public static readonly JsonSerializerSettings Config = new()
+        public static readonly JsonSerializerOptions Config = new()
         {
-            MetadataPropertyHandling = MetadataPropertyHandling.Ignore,
-            DateParseHandling = DateParseHandling.DateTime,
-            DateFormatHandling = DateFormatHandling.IsoDateFormat,
-            NullValueHandling = NullValueHandling.Ignore,
-            Formatting = Newtonsoft.Json.Formatting.Indented
+            IncludeFields = true,
+            PropertyNameCaseInsensitive = true,
+            AllowTrailingCommas = true,
+            ReadCommentHandling = JsonCommentHandling.Skip,
+            NumberHandling = JsonNumberHandling.AllowReadingFromString,
+            DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+            WriteIndented = true
         };
     }
 }

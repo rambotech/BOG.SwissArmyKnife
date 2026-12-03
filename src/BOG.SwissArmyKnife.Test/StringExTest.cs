@@ -1,6 +1,5 @@
 using BOG.SwissArmyKnife.Extensions;
 using BOG.SwissArmyKnife.Test.Support;
-using Newtonsoft.Json;
 using NUnit.Framework;
 using System;
 using System.Collections;
@@ -13,14 +12,6 @@ namespace BOG.SwissArmyKnife.Test
 {
     public class WildCardTestData : IEnumerable
     {
-        private readonly Newtonsoft.Json.JsonSerializerSettings _JsonSetting = new()
-        {
-            Formatting = Newtonsoft.Json.Formatting.Indented,
-            DateFormatHandling = DateFormatHandling.MicrosoftDateFormat,
-            DateParseHandling = DateParseHandling.None,
-            NullValueHandling = NullValueHandling.Include
-        };
-
         public WildCardTestData()
         {
         }
@@ -37,9 +28,8 @@ namespace BOG.SwissArmyKnife.Test
                 using (StreamReader reader = new(stream))
                 {
                     urlTestItemList = new List<WildcardTestItem>(
-                        JsonConvert.DeserializeObject<List<WildcardTestItem>>(
-                            reader.ReadToEnd(),
-                            _JsonSetting));
+                        ObjectJsonSerializer<List<WildcardTestItem>>.CreateObjectFormat(
+                            reader.ReadToEnd()));
                 }
             }
 

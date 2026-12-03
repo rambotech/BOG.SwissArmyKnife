@@ -1,14 +1,7 @@
 {
   "sdk": {
-    "version": "9"
-  },
-
-  "tools": {
-    "dotnet": "9"
-  },
-
-  "msbuild-sdks": {
-    "Microsoft.DotNet.Arcade.Sdk": "9",
-    "Microsoft.DotNet.Helix.Sdk": "9"
+    "version": "11.0.100",
+    "rollForward": "latestFeature",
+    "allowPrerelease": true
   }
 }

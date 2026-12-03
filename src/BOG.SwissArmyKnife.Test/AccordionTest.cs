@@ -5,7 +5,6 @@ using BOG.SwissArmyKnife;
 using NUnit.Framework.Constraints;
 using System.Threading;
 using System.Linq;
-using Newtonsoft.Json;
 
 namespace BOG.SwissArmyKnife.Test
 {
@@ -19,6 +18,23 @@ namespace BOG.SwissArmyKnife.Test
 	[TestFixture]
 	public class AccordionTest
 	{
+		/// <summary>
+		/// Verify that a saved accordion can be resumed with its original progress and payload.
+		/// </summary>
+		[Test]
+		public void Accordion_Json_RoundTrip_PreservesProgressAndNullPayload()
+		{
+			var accordion = new Accordion<MyObject>(55, 300, 20);
+			var item = accordion.GetItem(60, true);
+			var json = Serializer<Accordion<MyObject>>.ToJson(accordion);
+			var restored = Serializer<Accordion<MyObject>>.FromJson(json);
+
+			Assert.That(json, Does.Contain("\"Items\""));
+			Assert.That(restored.IndexOffset, Is.EqualTo(accordion.IndexOffset).And.GreaterThan(0));
+			Assert.That(restored.ItemsInProgress[item.Index].IssueHistory, Has.Count.EqualTo(1));
+			Assert.That(restored.ItemsInProgress[item.Index].Payload, Is.Null);
+		}
+
 		/// <summary>
 		/// Validate that default values are correct
 		/// </summary>

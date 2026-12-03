@@ -1,5 +1,4 @@
 using BOG.SwissArmyKnife.Test.Support;
-using Newtonsoft.Json;
 using NUnit.Framework;
 using System;
 using System.Collections;
@@ -11,15 +10,6 @@ namespace BOG.SwissArmyKnife.Test
 {
     public class UrlTestData : IEnumerable
     {
-        private Newtonsoft.Json.JsonSerializerSettings _JsonSetting =
-            new()
-            {
-                Formatting = Newtonsoft.Json.Formatting.Indented,
-                DateFormatHandling = DateFormatHandling.MicrosoftDateFormat,
-                DateParseHandling = DateParseHandling.None,
-                NullValueHandling = NullValueHandling.Include
-            };
-
         public UrlTestData()
         {
         }
@@ -36,9 +26,8 @@ namespace BOG.SwissArmyKnife.Test
                 using (StreamReader reader = new(stream))
                 {
                     urlTestItemList = new List<UrlTestItem>(
-                        JsonConvert.DeserializeObject<List<UrlTestItem>>(
-                            reader.ReadToEnd(),
-                            _JsonSetting));
+                        ObjectJsonSerializer<List<UrlTestItem>>.CreateObjectFormat(
+                            reader.ReadToEnd()));
                 }
             }
 

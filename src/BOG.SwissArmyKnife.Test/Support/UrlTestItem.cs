@@ -1,8 +1,7 @@
-﻿using Newtonsoft.Json;
+﻿using System.Text.Json.Serialization;
 
 namespace BOG.SwissArmyKnife.Test.Support
 {
-    [JsonObject]
     public class UrlTestItem
     {
         [JsonRequired]

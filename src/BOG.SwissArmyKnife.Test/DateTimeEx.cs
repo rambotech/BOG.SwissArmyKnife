@@ -8,22 +8,12 @@ using System.Text;
 using System.Threading.Tasks;
 using BOG.SwissArmyKnife.Extensions;
 using BOG.SwissArmyKnife.Test.Support;
-using Newtonsoft.Json;
 using NUnit.Framework;
 
 namespace BOG.SwissArmyKnife.Test
 {
     public class DateTimeExTestData : IEnumerable
     {
-        private readonly Newtonsoft.Json.JsonSerializerSettings _JsonSetting =
-            new()
-            {
-                Formatting = Newtonsoft.Json.Formatting.Indented,
-                DateFormatHandling = DateFormatHandling.MicrosoftDateFormat,
-                DateParseHandling = DateParseHandling.None,
-                NullValueHandling = NullValueHandling.Include
-            };
-
         public DateTimeExTestData()
         {
         }
@@ -40,9 +30,8 @@ namespace BOG.SwissArmyKnife.Test
                 using (StreamReader reader = new(stream))
                 {
                     dateTimeTestItemList = new List<DateTimeExTestItem>(
-                        JsonConvert.DeserializeObject<List<DateTimeExTestItem>>(
-                            reader.ReadToEnd(),
-                            _JsonSetting));
+                        ObjectJsonSerializer<List<DateTimeExTestItem>>.CreateObjectFormat(
+                            reader.ReadToEnd()));
                 }
             }
 

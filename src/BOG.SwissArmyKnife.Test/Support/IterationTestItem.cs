@@ -1,10 +1,8 @@
-﻿using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
+﻿using System.Text.Json.Serialization;
 using System.Collections.Generic;
 
 namespace BOG.SwissArmyKnife.Test.Support
 {
-    [JsonObject]
     public class IterationTestItem
     {
         public enum OrdinalNumberMethod : int { Range, Count }
@@ -16,13 +14,13 @@ namespace BOG.SwissArmyKnife.Test.Support
         public string Summary { get; set; } = "(no description)";
 
         [JsonRequired]
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(JsonStringEnumConverter<IterationItem.Handling>))]
         public IterationItem.Handling HandleAs { get; set; } = IterationItem.Handling.OrdinalNumber;
 
         public List<string> LiteralValues { get; set; }
         
         [JsonRequired]
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(JsonStringEnumConverter<OrdinalNumberMethod>))]
         public OrdinalNumberMethod Method { get; set; } = OrdinalNumberMethod.Count;
 
         [JsonRequired]
@@ -38,7 +36,7 @@ namespace BOG.SwissArmyKnife.Test.Support
         public decimal EndValue { get; set; }
 
         [JsonRequired]
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(JsonStringEnumConverter<Iteration.EndValueEval>))]
         public Iteration.EndValueEval EndEval { get; set; }
 
         [JsonRequired]

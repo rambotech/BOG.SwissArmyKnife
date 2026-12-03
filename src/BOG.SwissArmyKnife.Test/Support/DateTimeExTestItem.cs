@@ -3,11 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace BOG.SwissArmyKnife.Test.Support
 {
-    [JsonObject]
     public class DateTimeExTestItem
     {
         public enum DateTimeExTestType
@@ -28,6 +27,7 @@ namespace BOG.SwissArmyKnife.Test.Support
                 DateTime.Now
             };
         [JsonRequired]
+        [JsonConverter(typeof(JsonStringEnumConverter<DateTimeExTestType>))]
         public DateTimeExTestType TestAs { get; set; } = DateTimeExTestType.Indeterminate;
         [JsonRequired]
         public string ThrowsException { get; set; }

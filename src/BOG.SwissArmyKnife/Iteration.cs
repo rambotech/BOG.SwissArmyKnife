@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+﻿using System.Text.Json.Serialization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +10,6 @@ namespace BOG.SwissArmyKnife
 	/// to be represented by an index, and vice-versa.  Intended to support large and 
 	/// deep looping with millions to even trillions of combinations.
 	/// </summary>
-	[JsonObject]
 	public class Iteration
 	{
 		/// <summary>
@@ -31,7 +30,6 @@ namespace BOG.SwissArmyKnife
 		/// <summary>
 		/// The collection of iteration items: dictionary key enforces ordinal position.
 		/// </summary>
-		[JsonProperty]
 		public Dictionary<int, IterationItem> IterationItems { get; set; } = new Dictionary<int, IterationItem>();
 
 		[JsonIgnore]

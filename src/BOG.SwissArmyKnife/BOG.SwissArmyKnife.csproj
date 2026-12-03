@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>net8;net9;net10</TargetFrameworks>
+		<TargetFrameworks>net9.0;net10.0;net11.0</TargetFrameworks>
 		<Description>Collection of utility classes migrated to .NET 9.0 from BOG.Framework</Description>
 		<Authors>John J Schultz</Authors>
 		<Company>Bits of Genius</Company>
@@ -30,10 +30,6 @@
 
 	<ItemGroup>
 		<Content Include="multitool.ico" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
 	</ItemGroup>
 
 	<ItemGroup>

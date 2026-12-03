@@ -2,17 +2,24 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-//using Newtonsoft.Json;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace BOG.SwissArmyKnife
 {
 	/// <summary>
 	/// Defines the Accordion for tracking the collection of AccordionItems, and the associated methods.
 	/// </summary>
-	[JsonObject]
-	public class Accordion<T>
+	public class Accordion<T> : IJsonOnDeserialized
 	{
+		void IJsonOnDeserialized.OnDeserialized()
+		{
+			if (ItemsInProgress is null)
+			{
+				throw new JsonException("Items must not be null.");
+			}
+		}
+
 		/// <summary>
 		/// Deserialization instantiator
 		/// </summary>
@@ -40,29 +47,35 @@ namespace BOG.SwissArmyKnife
 		/// <summary>
 		/// The list of items currently available for work.
 		/// </summary>
-		[JsonProperty(Required = Required.Always, PropertyName = "Items")]
+		[JsonRequired]
+		[JsonPropertyName("Items")]
 		public Dictionary<Int64, AccordionItem<T>> ItemsInProgress { get; set; } = new Dictionary<long, AccordionItem<T>>();
 
 		/// <summary>
 		/// The first item number to be worked
 		/// </summary>
-		[JsonProperty(Required = Required.Always, PropertyName = "IndexStart")]
+		[JsonRequired]
+		[JsonPropertyName("IndexStart")]
 		public Int64 IndexStart { get; set; } = 0;
 
 		/// <summary>
 		/// The final item number (inclusive) to be worked
 		/// </summary>
-		[JsonProperty(Required = Required.Always, PropertyName = "IndexEnd")]
+		[JsonRequired]
+		[JsonPropertyName("IndexEnd")]
 		public Int64 IndexEnd { get; set; } = 0;
 
 		/// <summary>
 		/// The maximum number of items which can be actively tracked at any given time.
 		/// </summary>
-		[JsonProperty(Required = Required.Always, PropertyName = "MaxInProgress")]
+		[JsonRequired]
+		[JsonPropertyName("MaxInProgress")]
 		public int MaxInProgress { get; set; } = 0;
 
 		// Instance variable serialized to track progression through the list.
-		[JsonProperty(Required = Required.Always, PropertyName = "IndexOffset")]
+		[JsonRequired]
+		[JsonPropertyName("IndexOffset")]
+		[JsonInclude]
 		public Int64 IndexOffset { get; private set; } = 0;
 
 		private readonly object lockItemList = new object();

@@ -1,10 +1,8 @@
-﻿using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
+﻿using System.Text.Json.Serialization;
 using System.Collections.Generic;
 
 namespace BOG.SwissArmyKnife.Test.Support
 {
-    [JsonObject]
     public class ResolvePlaceholderTestItem
     {
         public enum TestType : int
@@ -19,7 +17,7 @@ namespace BOG.SwissArmyKnife.Test.Support
         public string DataRow { get; set; }
 
         [JsonRequired]
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(JsonStringEnumConverter<TestType>))]
         public TestType TestToExecute { get; set; }
 
         [JsonRequired]
