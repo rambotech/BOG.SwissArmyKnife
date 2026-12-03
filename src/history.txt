@@ -4,6 +4,8 @@ This is a collection of utility classes I have made over the years to handle
 various tasks which weren't native to the Microsoft assemblies.
 
 ---
+1.19.0 -- 12/03/2026 - Resolve build issues with .NET 10 and .NET 11
+  - Switch out Newtonsoft.Json for System.Text.Json.
 
 1.18.1 -- 10/27/2026 - Fix documentation and custom format for ToString() and ToJson().
   - Fixes some confusion between date format string for ToJson(), versus full banner format string in ToString().
